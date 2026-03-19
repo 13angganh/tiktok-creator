@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CreatorKit">
+<meta name="description" content="TikTok Content Generator untuk Kreator AI & Tech">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CreatorKit — TikTok AI Content Generator</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --bg4: #22222f;
+  --surface: #16161f;
+  --surface2: #1e1e2a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #7c6fff;
+  --accent2: #ff6b9d;
+  --accent3: #00d4aa;
+  --accent-glow: rgba(124,111,255,0.25);
+  --text: #f0f0f5;
+  --text2: #9999b3;
+  --text3: #5a5a7a;
+  --success: #00d4aa;
+  --warning: #ffb547;
+  --danger: #ff5757;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-accent: 0 0 40px rgba(124,111,255,0.15);
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* ========== BACKGROUND ATMOSPHERE ========== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 20%, rgba(124,111,255,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 600px at 80% 80%, rgba(255,107,157,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 300px at 60% 10%, rgba(0,212,170,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== APP LAYOUT ========== */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== HEADER ========== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,15,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-icon:hover, .btn-icon:active { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+
+/* ========== MAIN CONTENT ========== */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 100px;
+}
+
+.app-content::-webkit-scrollbar { width: 3px; }
+.app-content::-webkit-scrollbar-track { background: transparent; }
+.app-content::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ========== SCREENS ========== */
+.screen { display: none; padding: 20px; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10,10,15,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition);
+  gap: 4px;
+  position: relative;
+}
+
+.nav-icon { font-size: 22px; transition: var(--transition); }
+.nav-label { font-size: 10px; color: var(--text3); font-weight: 500; transition: var(--transition); letter-spacing: 0.3px; }
+.nav-item.active .nav-label { color: var(--accent); }
+.nav-item.active .nav-icon { transform: translateY(-2px); filter: drop-shadow(0 0 8px var(--accent)); }
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 0 0 2px 2px;
+}
+
+/* ========== SECTION TITLE ========== */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.section-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: var(--transition);
+}
+
+.card:hover { border-color: var(--border2); }
+
+.card-accent {
+  background: linear-gradient(135deg, rgba(124,111,255,0.08), rgba(255,107,157,0.05));
+  border-color: rgba(124,111,255,0.2);
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  letter-spacing: 0.2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #6254ef);
+  color: white;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-primary:hover, .btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover, .btn-secondary:active { background: var(--bg4); border-color: var(--border2); }
+
+.btn-danger {
+  background: rgba(255,87,87,0.15);
+  color: var(--danger);
+  border: 1px solid rgba(255,87,87,0.2);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 12px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+
+/* ========== FORM ELEMENTS ========== */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 12px 14px;
+  transition: var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239999b3' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+
+/* ========== PILLS / TAGS ========== */
+.pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pill {
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.pill.active {
+  background: rgba(124,111,255,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pill:hover { border-color: var(--border2); color: var(--text); }
+
+/* ========== OUTPUT BOX ========== */
+.output-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.output-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.output-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.copy-btn.copied { color: var(--success); border-color: var(--success); }
+
+/* ========== LOADING ========== */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== API STATUS ========== */
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text3);
+}
+.status-dot.gemini { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.status-dot.groq { background: var(--warning); box-shadow: 0 0 6px var(--warning); }
+.status-dot.template { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+
+/* ========== HOME SCREEN ========== */
+.home-hero {
+  background: linear-gradient(135deg, rgba(124,111,255,0.12), rgba(255,107,157,0.08));
+  border: 1px solid rgba(124,111,255,0.2);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.hero-greeting {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--text) 30%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quick-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  text-align: left;
+}
+
+.quick-card:hover, .quick-card:active {
+  border-color: var(--accent);
+  background: var(--surface2);
+  transform: translateY(-2px);
+}
+
+.quick-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+.quick-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; font-family: var(--font-display); }
+.quick-sub { font-size: 11px; color: var(--text2); }
+
+/* ========== PROGRESS TRACKER ========== */
+.progress-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.progress-ring-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.progress-ring-container svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-ring-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+
+.progress-ring-label {
+  font-size: 10px;
+  color: var(--text3);
+}
+
+.streak-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.streak-day {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.streak-day.posted {
+  background: rgba(124,111,255,0.2);
+  border-color: var(--accent);
+}
+
+.streak-day.today {
+  border-color: var(--accent2);
+  box-shadow: 0 0 12px rgba(255,107,157,0.2);
+}
+
+.streak-day-label { font-size: 9px; color: var(--text3); font-weight: 600; }
+.streak-day-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bg4); }
+.streak-day.posted .streak-day-dot { background: var(--accent); }
+
+/* ========== VAULT ========== */
+.vault-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.vault-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.vault-item-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.vault-item-meta {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.vault-item-preview {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vault-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ========== PHOTO EDITOR ========== */
+.canvas-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  aspect-ratio: 9/16;
+  max-height: 340px;
+  margin: 0 auto 16px;
+  cursor: pointer;
+}
+
+#editorCanvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#editorCanvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.canvas-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--text3);
+  pointer-events: none;
+}
+
+.canvas-placeholder-icon { font-size: 48px; margin-bottom: 8px; }
+.canvas-placeholder-text { font-size: 13px; }
+
+.filter-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.filter-strip::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.filter-chip.active { background: rgba(124,111,255,0.15); border-color: var(--accent); color: var(--accent); }
+
+/* ========== VIDEO GENERATOR ========== */
+#videoCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.video-preview-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border);
+  aspect-ratio: 9/16;
+  max-height: 360px;
+  margin: 0 auto 16px;
+}
+
+/* ========== TELEPROMPTER ========== */
+.teleprompter-screen {
+  background: #000;
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.teleprompter-text {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #fff;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.teleprompter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* ========== SETTINGS SCREEN ========== */
+.settings-section {
+  margin-bottom: 24px;
+}
+
+.settings-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.settings-item:hover { border-color: var(--border2); }
+.settings-item-label { font-size: 14px; color: var(--text); }
+.settings-item-value { font-size: 12px; color: var(--text3); }
+
+/* ========== TOGGLE SWITCH ========== */
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.toggle input { display: none; }
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg4);
+  border-radius: 100px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--text3);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+.toggle input:checked + .toggle-slider { background: var(--accent); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(20px); background: white; }
+
+/* ========== TRENDING SCREEN ========== */
+.trending-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trending-card:hover, .trending-card:active {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+.trending-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent2);
+  margin-bottom: 4px;
+}
+
+.trending-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.trending-sub { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success { border-color: var(--success); color: var(--success); }
+.toast.error { border-color: var(--danger); color: var(--danger); }
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-sheet {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0));
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.modal-overlay.open .modal-sheet {
+  transform: translateY(0);
+}
+
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--border2);
+  border-radius: 2px;
+  margin: 0 auto 20px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* ========== REMINDER ========== */
+.reminder-time-display {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent);
+  margin: 16px 0;
+  letter-spacing: -2px;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text3);
+}
+.empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+.empty-state-title { font-size: 16px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+.empty-state-sub { font-size: 13px; line-height: 1.5; }
+
+/* ========== UTILITY ========== */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.badge-accent { background: rgba(124,111,255,0.15); color: var(--accent); }
+.badge-success { background: rgba(0,212,170,0.15); color: var(--success); }
+.badge-warning { background: rgba(255,181,71,0.15); color: var(--warning); }
+.badge-pink { background: rgba(255,107,157,0.15); color: var(--accent2); }
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.text-sm { font-size: 12px; }
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--text2); }
+.font-bold { font-weight: 700; }
+.text-center { text-align: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-icon">🎬</div>
+      <span class="logo-text">CreatorKit</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="reminderBtn" title="Reminder">🔔</button>
+      <button class="btn-icon" onclick="navigate('settings')" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="app-content">
+
+    <!-- ======== HOME SCREEN ======== -->
+    <div class="screen active" id="screen-home">
+      <div class="home-hero">
+        <p class="hero-greeting">Selamat datang,</p>
+        <h1 class="hero-title">Siap bikin konten<br>hari ini? 🚀</h1>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" id="statTotal">0</span>
+            <span class="stat-label">Konten dibuat</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statStreak">0</span>
+            <span class="stat-label">Hari streak</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statVault">0</span>
+            <span class="stat-label">Tersimpan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="quick-card" onclick="navigate('generate')">
+          <span class="quick-icon">✨</span>
+          <div class="quick-title">Generate Konten</div>
+          <div class="quick-sub">Script + Caption + Hashtag</div>
+        </div>
+        <div class="quick-card" onclick="navigate('editor')">
+          <span class="quick-icon">🖼️</span>
+          <div class="quick-title">Edit Foto</div>
+          <div class="quick-sub">Crop & overlay teks</div>
+        </div>
+        <div class="quick-card" onclick="navigate('video')">
+          <span class="quick-icon">🎥</span>
+          <div class="quick-title">Buat Video</div>
+          <div class="quick-sub">Animasi teks otomatis</div>
+        </div>
+        <div class="quick-card" onclick="navigate('trending')">
+          <span class="quick-icon">🔥</span>
+          <div class="quick-title">Trending Topic</div>
+          <div class="quick-sub">AI & Tech hari ini</div>
+        </div>
+      </div>
+
+      <!-- Today's Posting Status -->
+      <div class="card">
+        <div class="flex items-center justify-between mb-12">
+          <span class="font-bold" style="font-family: var(--font-display); font-size: 15px;">Status Hari Ini</span>
+          <span class="badge badge-pink" id="todayBadge">Belum post</span>
+        </div>
+        <div class="streak-bar" id="streakBar"></div>
+        <div class="divider"></div>
+        <button class="btn btn-secondary" style="font-size: 13px;" id="markPostedBtn" onclick="markPostedToday()">
+          ✅ Tandai sudah posting hari ini
+        </button>
+      </div>
+
+      <!-- API Status -->
+      <div class="card">
+        <div class="flex items-center justify-between mb-8">
+          <span class="font-bold" style="font-family: var(--font-display); font-size: 14px;">Status API</span>
+        </div>
+        <div class="api-status" id="apiStatusDisplay">
+          <div class="status-dot" id="dotGemini"></div>
+          <span id="labelApiStatus">Memuat...</span>
+        </div>
+        <p class="text-sm text-muted">Engine generate konten aktif. Fallback otomatis jika quota habis.</p>
+      </div>
+    </div>
+
+    <!-- ======== GENERATE SCREEN ======== -->
+    <div class="screen" id="screen-generate">
+      <p class="section-title">Generate Konten ✨</p>
+      <p class="section-sub">Pilih format dan topik, biarkan AI yang urus sisanya.</p>
+
+      <div class="card">
+        <!-- Format -->
+        <div class="form-group">
+          <label class="form-label">Format Konten</label>
+          <div class="pill-group" id="formatPills">
+            <div class="pill active" data-val="eksperimen">🧪 Eksperimen</div>
+            <div class="pill" data-val="stress-test">💥 Stress Test</div>
+            <div class="pill" data-val="build-public">🏗️ Build in Public</div>
+            <div class="pill" data-val="kontra">⚡ Kontra Narasi</div>
+            <div class="pill" data-val="perbandingan">⚖️ Perbandingan</div>
+            <div class="pill" data-val="tutorial">📚 Tutorial</div>
+          </div>
+        </div>
+
+        <!-- Tone -->
+        <div class="form-group">
+          <label class="form-label">Tone / Gaya</label>
+          <div class="pill-group" id="tonePills">
+            <div class="pill active" data-val="santai">😎 Santai</div>
+            <div class="pill" data-val="dramatis">🎭 Dramatis</div>
+            <div class="pill" data-val="humor">😂 Humor</div>
+            <div class="pill" data-val="edukatif">🎓 Edukatif</div>
+          </div>
+        </div>
+
+        <!-- Topik -->
+        <div class="form-group">
+          <label class="form-label">Topik (Opsional)</label>
+          <input type="text" class="form-input" id="topicInput"
+            placeholder="misal: Claude AI, deploy Railway, PWA..." />
+        </div>
+
+        <!-- Durasi -->
+        <div class="form-group">
+          <label class="form-label">Target Durasi Video</label>
+          <select class="form-select" id="durasiSelect">
+            <option value="30">15–30 detik (Pendek, viral)</option>
+            <option value="60" selected>30–60 detik (Standar)</option>
+            <option value="90">60–90 detik (Lebih detail)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="generateBtn" onclick="generateContent()">
+          ✨ Generate Sekarang
+        </button>
+      </div>
+
+      <!-- Output -->
+      <div id="generateOutput" style="display:none;">
+        <div class="output-box">
+          <div class="output-label">
+            🎯 HOOK (3 detik pertama)
+            <button class="copy-btn" onclick="copyText('hookOutput', this)">Salin</button>
+          </div>
+          <div class="output-text" id="hookOutput"></div>
+        </div>
+
+        <div class="output-box">
+          <div class="output-label">
+            📝 SCRIPT LENGKAP
+            <button class="copy-btn" onclick="copyText('scriptOutput', this)">Salin</button>
+          </div>
+          <div class="output-text" id="scriptOutput"></div>
+        </div>
+
+        <div class="output-box">
+          <div class="output-label">
+            💬 CAPTION TIKTOK
+            <button class="copy-btn" onclick="copyText('captionOutput', this)">Salin</button>
+          </div>
+          <div class="output-text" id="captionOutput"></div>
+        </div>
+
+        <div class="output-box">
+          <div class="output-label">
+            #️⃣ HASHTAG
+            <button class="copy-btn" onclick="copyText('hashtagOutput', this)">Salin</button>
+          </div>
+          <div class="output-text" id="hashtagOutput"></div>
+        </div>
+
+        <div class="grid-2 mb-16">
+          <button class="btn btn-secondary" onclick="saveToVault()">💾 Simpan ke Vault</button>
+          <button class="btn btn-ghost" onclick="openTeleprompter()">📖 Teleprompter</button>
+        </div>
+
+        <button class="btn btn-primary" onclick="generateContent()">🔄 Generate Ulang</button>
+      </div>
+
+      <!-- Tools -->
+      <div style="margin-top: 20px;">
+        <p class="section-title" style="font-size: 16px;">Tools Lain</p>
+
+        <!-- Hook Tester -->
+        <div class="card mb-12">
+          <div class="flex items-center gap-8 mb-12">
+            <span style="font-size: 20px;">🎯</span>
+            <span class="font-bold" style="font-family: var(--font-display);">Hook Tester</span>
+          </div>
+          <textarea class="form-textarea" id="hookTestInput"
+            placeholder="Paste hook kamu di sini untuk dianalisis..." style="min-height: 70px;"></textarea>
+          <button class="btn btn-secondary" onclick="testHook()" style="margin-top: 8px;">🔍 Analisis Hook</button>
+          <div id="hookTestOutput" style="display:none; margin-top: 12px;" class="output-box">
+            <div class="output-label">📊 HASIL ANALISIS</div>
+            <div class="output-text" id="hookTestResult"></div>
+          </div>
+        </div>
+
+        <!-- Engagement Bait -->
+        <div class="card mb-12">
+          <div class="flex items-center gap-8 mb-12">
+            <span style="font-size: 20px;">💬</span>
+            <span class="font-bold" style="font-family: var(--font-display);">Engagement Bait</span>
+          </div>
+          <p class="text-sm text-muted mb-12">Generate CTA yang memancing komentar otomatis</p>
+          <button class="btn btn-secondary" onclick="generateEngagement()">⚡ Generate CTA</button>
+          <div id="engagementOutput" style="display:none; margin-top: 12px;" class="output-box">
+            <div class="output-label">
+              💬 ENGAGEMENT CTA
+              <button class="copy-btn" onclick="copyText('engagementResult', this)">Salin</button>
+            </div>
+            <div class="output-text" id="engagementResult"></div>
+          </div>
+        </div>
+
+        <!-- Ide Topik -->
+        <div class="card">
+          <div class="flex items-center gap-8 mb-12">
+            <span style="font-size: 20px;">💡</span>
+            <span class="font-bold" style="font-family: var(--font-display);">Ide Topik Otomatis</span>
+          </div>
+          <p class="text-sm text-muted mb-12">Bingung mau bikin apa? Tap untuk dapat 5 ide sekarang</p>
+          <button class="btn btn-secondary" onclick="generateIdeas()">💡 Berikan 5 Ide</button>
+          <div id="ideasOutput" style="display:none; margin-top: 12px;" class="output-box">
+            <div class="output-label">
+              💡 IDE KONTEN
+              <button class="copy-btn" onclick="copyText('ideasResult', this)">Salin</button>
+            </div>
+            <div class="output-text" id="ideasResult"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== EDITOR SCREEN ======== -->
+    <div class="screen" id="screen-editor">
+      <p class="section-title">Edit Foto 🖼️</p>
+      <p class="section-sub">Upload foto, tambah teks hook & watermark, ekspor siap TikTok 9:16</p>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="editorCanvas"></canvas>
+        <div class="canvas-placeholder" id="canvasPlaceholder">
+          <div class="canvas-placeholder-icon">📸</div>
+          <div class="canvas-placeholder-text">Tap untuk upload foto</div>
+        </div>
+      </div>
+
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(this)">
+
+      <div class="grid-2 mb-12">
+        <button class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">📂 Upload Foto</button>
+        <button class="btn btn-ghost" onclick="clearEditor()" id="clearEditorBtn" style="display:none">🗑️ Clear</button>
+      </div>
+
+      <!-- Filter -->
+      <div id="editorControls" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Filter</label>
+          <div class="filter-strip" id="filterStrip">
+            <div class="filter-chip active" data-filter="none" onclick="applyFilter('none', this)">Original</div>
+            <div class="filter-chip" data-filter="bright" onclick="applyFilter('bright', this)">Cerah</div>
+            <div class="filter-chip" data-filter="contrast" onclick="applyFilter('contrast', this)">Kontras</div>
+            <div class="filter-chip" data-filter="warm" onclick="applyFilter('warm', this)">Warm</div>
+            <div class="filter-chip" data-filter="cool" onclick="applyFilter('cool', this)">Cool</div>
+            <div class="filter-chip" data-filter="bw" onclick="applyFilter('bw', this)">B&W</div>
+            <div class="filter-chip" data-filter="vignette" onclick="applyFilter('vignette', this)">Vignette</div>
+            <div class="filter-chip" data-filter="dark" onclick="applyFilter('dark', this)">Dark</div>
+          </div>
+        </div>
+
+        <!-- Overlay Teks -->
+        <div class="form-group">
+          <label class="form-label">Teks Hook (Overlay)</label>
+          <input type="text" class="form-input" id="overlayText" placeholder="Tulis hook kamu..." oninput="scheduleRedraw()">
+        </div>
+
+        <div class="grid-2 mb-12">
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Posisi Teks</label>
+            <select class="form-select" id="textPosition" onchange="scheduleRedraw()">
+              <option value="top">Atas</option>
+              <option value="middle">Tengah</option>
+              <option value="bottom" selected>Bawah</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Ukuran Font</label>
+            <select class="form-select" id="textSize" onchange="scheduleRedraw()">
+              <option value="small">Kecil</option>
+              <option value="medium" selected>Sedang</option>
+              <option value="large">Besar</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Watermark -->
+        <div class="form-group">
+          <label class="form-label">Watermark Akun</label>
+          <input type="text" class="form-input" id="watermarkText" placeholder="@username" oninput="scheduleRedraw()">
+        </div>
+
+        <!-- Gradient Overlay -->
+        <div class="form-group">
+          <label class="form-label">Gradient Overlay</label>
+          <div class="filter-strip">
+            <div class="filter-chip active" data-grad="none" onclick="setGradient('none', this)">Tanpa</div>
+            <div class="filter-chip" data-grad="dark-bottom" onclick="setGradient('dark-bottom', this)">Gelap Bawah</div>
+            <div class="filter-chip" data-grad="dark-top" onclick="setGradient('dark-top', this)">Gelap Atas</div>
+            <div class="filter-chip" data-grad="purple" onclick="setGradient('purple', this)">Purple</div>
+            <div class="filter-chip" data-grad="pink" onclick="setGradient('pink', this)">Pink</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="exportPhoto()" id="exportPhotoBtn">
+          ⬇️ Download Foto (9:16)
+        </button>
+      </div>
+    </div>
+
+    <!-- ======== VIDEO SCREEN ======== -->
+    <div class="screen" id="screen-video">
+      <p class="section-title">Generate Video 🎥</p>
+      <p class="section-sub">Buat video animasi teks siap TikTok dari script konten kamu.</p>
+
+      <div class="video-preview-wrap">
+        <canvas id="videoCanvas"></canvas>
+      </div>
+
+      <div class="card mb-12">
+        <div class="form-group">
+          <label class="form-label">Teks Konten</label>
+          <textarea class="form-textarea" id="videoText"
+            placeholder="Paste script atau hook kamu di sini..." style="min-height: 100px;"></textarea>
+        </div>
+
+        <div class="grid-2 mb-12">
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Style Background</label>
+            <select class="form-select" id="videoBg">
+              <option value="dark-purple">Dark Purple</option>
+              <option value="dark-blue">Dark Blue</option>
+              <option value="black">Pure Black</option>
+              <option value="gradient-pink">Pink Gradient</option>
+              <option value="gradient-cyan">Cyan Gradient</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Kecepatan Teks</label>
+            <select class="form-select" id="videoSpeed">
+              <option value="slow">Lambat</option>
+              <option value="normal" selected>Normal</option>
+              <option value="fast">Cepat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Watermark</label>
+          <input type="text" class="form-input" id="videoWatermark" placeholder="@username">
+        </div>
+
+        <div class="grid-2">
+          <button class="btn btn-secondary" onclick="previewVideo()">▶️ Preview</button>
+          <button class="btn btn-primary" id="recordBtn" onclick="startRecording()">⏺️ Record & Download</button>
+        </div>
+      </div>
+
+      <div class="card card-accent">
+        <p class="text-sm text-muted">
+          💡 <strong>Tips:</strong> Setelah download, tambahkan musik di CapCut. Video ini sudah format 9:16 siap TikTok.
+        </p>
+      </div>
+    </div>
+
+    <!-- ======== TRENDING SCREEN ======== -->
+    <div class="screen" id="screen-trending">
+      <p class="section-title">Trending Topic 🔥</p>
+      <p class="section-sub">Topik AI & Tech yang sedang ramai. Tap topik untuk langsung generate konten.</p>
+
+      <button class="btn btn-primary mb-16" onclick="fetchTrending()" id="fetchTrendingBtn">
+        🔥 Cari Trending Sekarang
+      </button>
+
+      <div id="trendingList">
+        <div class="empty-state">
+          <div class="empty-state-icon">🔍</div>
+          <div class="empty-state-title">Belum ada trending</div>
+          <div class="empty-state-sub">Tap tombol di atas untuk mencari topik yang sedang trending di niche AI & Tech</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== VAULT SCREEN ======== -->
+    <div class="screen" id="screen-vault">
+      <div class="flex items-center justify-between mb-16">
+        <div>
+          <p class="section-title">Content Vault 💾</p>
+          <p class="section-sub" style="margin-bottom: 0">Konten tersimpan siap pakai</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="clearVault()">🗑️ Hapus Semua</button>
+      </div>
+
+      <div id="vaultList">
+        <div class="empty-state">
+          <div class="empty-state-icon">💾</div>
+          <div class="empty-state-title">Vault masih kosong</div>
+          <div class="empty-state-sub">Generate konten dan tekan "Simpan ke Vault" untuk menyimpannya di sini</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PROGRESS SCREEN ======== -->
+    <div class="screen" id="screen-progress">
+      <p class="section-title">Progress 📊</p>
+      <p class="section-sub">Pantau konsistensi posting harianmu.</p>
+
+      <div class="card text-center">
+        <div class="progress-ring-wrap">
+          <div class="progress-ring-container">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--bg3)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="10"
+                stroke-linecap="round" id="progressCircle"
+                stroke-dasharray="314" stroke-dashoffset="314"
+                style="transition: stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1)"/>
+            </svg>
+            <div class="progress-ring-text">
+              <span class="progress-ring-num" id="weeklyCount">0</span>
+              <span class="progress-ring-label">/ 7 hari</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: var(--text2);" id="weeklyLabel">Posting minggu ini</p>
+      </div>
+
+      <div class="card">
+        <div class="flex items-center justify-between mb-12">
+          <span class="font-bold" style="font-family: var(--font-display);">Streak 30 Hari</span>
+          <span class="badge badge-accent" id="streakBadge">0 hari 🔥</span>
+        </div>
+        <div class="streak-bar" id="progressStreakBar"></div>
+      </div>
+
+      <div class="grid-2 mb-12">
+        <div class="card text-center">
+          <div style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--accent2);" id="totalGenerated">0</div>
+          <div class="text-sm text-muted">Total Generate</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--success);" id="totalPosted">0</div>
+          <div class="text-sm text-muted">Total Post</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="font-bold mb-12" style="font-family: var(--font-display);">Target Mingguan</p>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label class="form-label">Post per minggu</label>
+          <select class="form-select" id="weeklyTarget" onchange="saveTarget()">
+            <option value="3">3x seminggu</option>
+            <option value="5">5x seminggu</option>
+            <option value="7" selected>Setiap hari</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" onclick="markPostedToday()">✅ Tandai posting hari ini</button>
+    </div>
+
+    <!-- ======== SETTINGS SCREEN ======== -->
+    <div class="screen" id="screen-settings">
+      <p class="section-title">Pengaturan ⚙️</p>
+
+      <div class="settings-section">
+        <p class="settings-title">API Keys</p>
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">🟢 Gemini API Key</label>
+            <input type="password" class="form-input" id="geminiKey"
+              placeholder="AIza..." oninput="saveSettings()">
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">🟡 Groq API Key</label>
+            <input type="password" class="form-input" id="groqKey"
+              placeholder="gsk_..." oninput="saveSettings()">
+          </div>
+        </div>
+        <p class="text-sm text-muted" style="margin-top: 8px; padding: 0 4px;">
+          ⚠️ Jangan share API key ke orang lain. Tersimpan lokal di device kamu saja.
+        </p>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-title">Profil Kreator</p>
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">Username TikTok</label>
+            <input type="text" class="form-input" id="tiktokUsername"
+              placeholder="@username" oninput="saveSettings()">
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Niche Utama</label>
+            <select class="form-select" id="nicheSelect" onchange="saveSettings()">
+              <option value="ai-tech">AI & Teknologi</option>
+              <option value="crypto">Crypto & Blockchain</option>
+              <option value="both">Keduanya</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-title">Firebase (Vault Cloud)</p>
+        <div class="card">
+          <div class="form-group" style="margin-bottom: 0">
+            <label class="form-label">Firebase Database URL</label>
+            <input type="text" class="form-input" id="firebaseUrl"
+              placeholder="https://xxx-default-rtdb.firebaseio.com"
+              oninput="saveSettings()">
+          </div>
+        </div>
+        <p class="text-sm text-muted" style="margin-top: 8px; padding: 0 4px;">
+          Opsional. Jika diisi, vault tersinkron ke cloud. Jika kosong, vault tersimpan lokal.
+        </p>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-title">API Engine Aktif</p>
+        <div class="card">
+          <div class="api-status" id="settingsApiStatus">
+            <div class="status-dot" id="settingsDotGemini"></div>
+            <span id="settingsLabelApi">Cek status...</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="width: auto;" onclick="checkAPIStatus()">🔄 Cek Ulang</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-title">Data</p>
+        <button class="btn btn-danger" onclick="resetAllData()">🗑️ Reset Semua Data</button>
+      </div>
+
+      <div class="card card-accent" style="margin-top: 16px; text-align: center;">
+        <p class="text-sm text-muted">CreatorKit v1.0 • Dibuat untuk kreator AI & Tech Indonesia</p>
+        <p class="text-sm text-muted" style="margin-top: 4px;">Triple Layer: Gemini → Groq → Template</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="navigate('home')" id="nav-home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" onclick="navigate('generate')" id="nav-generate">
+      <span class="nav-icon">✨</span>
+      <span class="nav-label">Generate</span>
+    </div>
+    <div class="nav-item" onclick="navigate('editor')" id="nav-editor">
+      <span class="nav-icon">🖼️</span>
+      <span class="nav-label">Editor</span>
+    </div>
+    <div class="nav-item" onclick="navigate('vault')" id="nav-vault">
+      <span class="nav-icon">💾</span>
+      <span class="nav-label">Vault</span>
+    </div>
+    <div class="nav-item" onclick="navigate('progress')" id="nav-progress">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Progress</span>
+    </div>
+  </nav>
+
+</div>
+
+<!-- ===== MODAL TELEPROMPTER ===== -->
+<div class="modal-overlay" id="teleprompterModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📖 Teleprompter</div>
+    <div class="teleprompter-screen" id="teleprompterScreen">
+      <div class="teleprompter-text" id="teleprompterText">Teks akan muncul di sini...</div>
+    </div>
+    <div class="teleprompter-controls">
+      <button class="btn btn-sm btn-secondary" onclick="teleprompterPrev()">⏮</button>
+      <button class="btn btn-sm btn-primary" id="teleprompterPlayBtn" onclick="toggleTeleprompter()">▶️ Play</button>
+      <button class="btn btn-sm btn-secondary" onclick="teleprompterNext()">⏭</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kecepatan (detik per kalimat)</label>
+      <input type="range" id="teleprompterSpeed" min="2" max="8" value="4" style="width: 100%; accent-color: var(--accent);">
+    </div>
+    <button class="btn btn-ghost" onclick="closeModal('teleprompterModal')">Tutup</button>
+  </div>
+</div>
+
+<!-- ===== MODAL REMINDER ===== -->
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔔 Posting Reminder</div>
+    <div class="reminder-time-display" id="reminderTimeDisplay">19:00</div>
+    <div class="form-group">
+      <label class="form-label">Jam Reminder</label>
+      <input type="time" class="form-input" id="reminderTime" value="19:00" onchange="updateReminderDisplay()">
+    </div>
+    <div class="settings-item" style="margin-bottom: 12px;">
+      <span class="settings-item-label">Aktifkan Reminder</span>
+      <label class="toggle">
+        <input type="checkbox" id="reminderToggle" onchange="saveReminderSettings()">
+        <div class="toggle-slider"></div>
+      </label>
+    </div>
+    <p class="text-sm text-muted mb-16">Kamu akan dapat notifikasi setiap hari sebagai pengingat posting.</p>
+    <button class="btn btn-primary" onclick="saveReminderSettings(); closeModal('reminderModal')">Simpan</button>
+  </div>
+</div>
+
+<!-- ===== MODAL VAULT DETAIL ===== -->
+<div class="modal-overlay" id="vaultModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="vaultModalTitle">Detail Konten</div>
+    <div id="vaultModalContent"></div>
+    <button class="btn btn-ghost" style="margin-top: 8px;" onclick="closeModal('vaultModal')">Tutup</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CREATORKIT PWA — MAIN JAVASCRIPT
+// ============================================================
+
+// ===== STATE =====
+let state = {
+  currentScreen: 'home',
+  settings: {},
+  progress: {},
+  vault: [],
+  currentContent: null,
+  editorImage: null,
+  editorFilter: 'none',
+  editorGradient: 'none',
+  videoAnimation: null,
+  videoRecorder: null,
+  teleprompterWords: [],
+  teleprompterIndex: 0,
+  teleprompterPlaying: false,
+  teleprompterInterval: null,
+  apiEngine: 'template',
+  redrawTimeout: null,
+  trendingTopics: [],
+  vaultDetailId: null,
+};
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  loadProgress();
+  loadVault();
+  initEditor();
+  initVideo();
+  checkAPIStatus();
+  renderHome();
+  renderStreakBar('streakBar', 7);
+  renderStreakBar('progressStreakBar', 30);
+  updateProgressRing();
+  initReminder();
+  registerSW();
+});
+
+// ===== SERVICE WORKER =====
+function registerSW() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+// ===== NAVIGATION =====
+function navigate(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const s = document.getElementById('screen-' + screen);
+  if (s) s.classList.add('active');
+
+  const n = document.getElementById('nav-' + screen);
+  if (n) n.classList.add('active');
+
+  state.currentScreen = screen;
+
+  if (screen === 'vault') renderVault();
+  if (screen === 'progress') { updateProgressRing(); renderStreakBar('progressStreakBar', 30); }
+  if (screen === 'home') renderHome();
+
+  document.querySelector('.app-content').scrollTo(0, 0);
+}
+
+// ===== SETTINGS =====
+function loadSettings() {
+  const saved = localStorage.getItem('ck_settings');
+  state.settings = saved ? JSON.parse(saved) : {
+    geminiKey: '',
+    groqKey: '',
+    tiktokUsername: '',
+    nicheSelect: 'ai-tech',
+    firebaseUrl: '',
+  };
+
+  document.getElementById('geminiKey').value = state.settings.geminiKey || '';
+  document.getElementById('groqKey').value = state.settings.groqKey || '';
+  document.getElementById('tiktokUsername').value = state.settings.tiktokUsername || '';
+  document.getElementById('nicheSelect').value = state.settings.nicheSelect || 'ai-tech';
+  document.getElementById('firebaseUrl').value = state.settings.firebaseUrl || '';
+  document.getElementById('videoWatermark').value = state.settings.tiktokUsername || '';
+  document.getElementById('watermarkText').value = state.settings.tiktokUsername || '';
+}
+
+function saveSettings() {
+  state.settings = {
+    geminiKey: document.getElementById('geminiKey').value.trim(),
+    groqKey: document.getElementById('groqKey').value.trim(),
+    tiktokUsername: document.getElementById('tiktokUsername').value.trim(),
+    nicheSelect: document.getElementById('nicheSelect').value,
+    firebaseUrl: document.getElementById('firebaseUrl').value.trim(),
+  };
+  localStorage.setItem('ck_settings', JSON.stringify(state.settings));
+  checkAPIStatus();
+}
+
+function resetAllData() {
+  if (!confirm('Reset semua data? Ini tidak bisa dibatalkan.')) return;
+  localStorage.clear();
+  location.reload();
+}
+
+// ===== API STATUS CHECK =====
+async function checkAPIStatus() {
+  const geminiKey = (document.getElementById('geminiKey').value || state.settings.geminiKey || '').trim();
+  const groqKey = (document.getElementById('groqKey').value || state.settings.groqKey || '').trim();
+
+  let engine = 'template';
+  let statusText = '';
+  let dotClass = 'template';
+
+  if (geminiKey) {
+    // Quick check gemini
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${geminiKey}`, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) { engine = 'gemini'; statusText = '🟢 Gemini API Aktif'; dotClass = 'gemini'; }
+      else { throw new Error('invalid'); }
+    } catch {
+      if (groqKey) {
+        engine = 'groq';
+        statusText = '🟡 Groq API Aktif (Gemini gagal)';
+        dotClass = 'groq';
+      } else {
+        statusText = '🔴 Template Mode (Tidak ada API key valid)';
+      }
+    }
+  } else if (groqKey) {
+    engine = 'groq';
+    statusText = '🟡 Groq API Aktif';
+    dotClass = 'groq';
+  } else {
+    statusText = '🟣 Template Mode (Masukkan API key di Settings)';
+  }
+
+  state.apiEngine = engine;
+
+  // Update home
+  const dot = document.getElementById('dotGemini');
+  const label = document.getElementById('labelApiStatus');
+  if (dot) { dot.className = 'status-dot ' + dotClass; }
+  if (label) label.textContent = statusText;
+
+  // Update settings
+  const sd = document.getElementById('settingsDotGemini');
+  const sl = document.getElementById('settingsLabelApi');
+  if (sd) { sd.className = 'status-dot ' + dotClass; }
+  if (sl) sl.textContent = statusText;
+}
+
+// ===== AI CALL — TRIPLE LAYER =====
+async function callAI(prompt, fallback) {
+  const geminiKey = state.settings.geminiKey;
+  const groqKey = state.settings.groqKey;
+
+  // Layer 1: Gemini
+  if (geminiKey) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${geminiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.9, maxOutputTokens: 1024 }
+          }),
+          signal: AbortSignal.timeout(15000)
+        }
+      );
+      if (res.ok) {
+        const d = await res.json();
+        const text = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) { state.apiEngine = 'gemini'; return text; }
+      }
+    } catch (e) { /* fallthrough */ }
+  }
+
+  // Layer 2: Groq
+  if (groqKey) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${groqKey}`
+        },
+        body: JSON.stringify({
+          model: 'llama3-70b-8192',
+          messages: [{ role: 'user', content: prompt }],
+          temperature: 0.9,
+          max_tokens: 1024
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (res.ok) {
+        const d = await res.json();
+        const text = d?.choices?.[0]?.message?.content;
+        if (text) { state.apiEngine = 'groq'; return text; }
+      }
+    } catch (e) { /* fallthrough */ }
+  }
+
+  // Layer 3: Template Hardcode
+  state.apiEngine = 'template';
+  return fallback();
+}
+
+// ===== PILL SELECTION =====
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('pill')) {
+    const group = e.target.closest('.pill-group');
+    if (!group) return;
+    group.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+function getSelectedPill(groupId) {
+  const active = document.querySelector(`#${groupId} .pill.active`);
+  return active ? active.dataset.val : '';
+}
+
+// ===== CONTENT GENERATOR =====
+async function generateContent() {
+  const format = getSelectedPill('formatPills');
+  const tone = getSelectedPill('tonePills');
+  const topic = document.getElementById('topicInput').value.trim();
+  const durasi = document.getElementById('durasiSelect').value;
+  const niche = state.settings.nicheSelect || 'ai-tech';
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div> Generating...';
+
+  const prompt = buildGeneratePrompt(format, tone, topic, durasi, niche);
+
+  const fallback = () => templateGenerate(format, tone, topic, durasi);
+
+  try {
+    const raw = await callAI(prompt, fallback);
+    const parsed = parseGenerateOutput(raw);
+
+    document.getElementById('hookOutput').textContent = parsed.hook;
+    document.getElementById('scriptOutput').textContent = parsed.script;
+    document.getElementById('captionOutput').textContent = parsed.caption;
+    document.getElementById('hashtagOutput').textContent = parsed.hashtag;
+
+    state.currentContent = parsed;
+    document.getElementById('generateOutput').style.display = 'block';
+
+    // Update stats
+    incrementStat('totalGenerated');
+    renderHome();
+
+    showToast('✨ Konten berhasil di-generate!', 'success');
+  } catch (e) {
+    showToast('Gagal generate, coba lagi', 'error');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '✨ Generate Sekarang';
+
+  // Scroll to output
+  setTimeout(() => {
+    document.getElementById('generateOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function buildGeneratePrompt(format, tone, topic, durasi, niche) {
+  const nicheLabel = niche === 'crypto' ? 'Crypto & Blockchain' : niche === 'both' ? 'AI, Teknologi, dan Crypto' : 'AI & Teknologi';
+  const topicStr = topic ? `Topik spesifik: "${topic}"` : `Pilih topik menarik seputar ${nicheLabel}`;
+  const toneMap = { santai: 'santai dan relatable', dramatis: 'dramatis dan bikin penasaran', humor: 'lucu dan menghibur', edukatif: 'edukatif dan informatif' };
+  const formatMap = {
+    'eksperimen': 'format eksperimen (saya coba X, hasilnya mengejutkan)',
+    'stress-test': 'format stress test (menguji batas kemampuan AI/tools)',
+    'build-public': 'format build in public (dokumentasi proses membangun sesuatu)',
+    'kontra': 'format kontra narasi (melawan pendapat umum dengan fakta)',
+    'perbandingan': 'format perbandingan mengejutkan',
+    'tutorial': 'format tutorial singkat yang actionable'
+  };
+
+  return `Kamu adalah content strategist TikTok Indonesia spesialis niche ${nicheLabel}.
+
+Buat konten TikTok dengan ketentuan:
+- Format: ${formatMap[format] || format}
+- Tone: ${toneMap[tone] || tone}
+- ${topicStr}
+- Target durasi video: ${durasi} detik
+- Audiens: orang Indonesia usia 18-30 tahun, tertarik teknologi tapi bukan expert
+- Bahasa: Bahasa Indonesia yang natural, tidak kaku
+
+WAJIB output dalam format PERSIS seperti ini (jangan tambah apapun di luar format):
+
+HOOK: [hook 3 detik pertama, max 15 kata, bikin penonton TIDAK bisa scroll, mulai dengan kata kuat]
+
+SCRIPT: [script lengkap sesuai durasi, dibagi per segmen:
+- Detik 0-3: Hook
+- Detik 3-durasi-5: Isi utama (informatif/menghibur sesuai format)
+- 5 detik terakhir: CTA]
+
+CAPTION: [caption TikTok 80-120 karakter, engaging, ada emoji, ada pertanyaan atau pernyataan kuat]
+
+HASHTAG: [10-12 hashtag mix: 2 hashtag besar (#fyp #foryoupage), 4-5 hashtag niche spesifik, 3-4 hashtag Indonesia. Dalam 1 baris pisah spasi]`;
+}
+
+function parseGenerateOutput(raw) {
+  const extract = (key, next) => {
+    const regex = new RegExp(`${key}:\\s*([\\s\\S]*?)(?=${next}:|$)`, 'i');
+    const m = raw.match(regex);
+    return m ? m[1].trim() : '';
+  };
+
+  return {
+    hook: extract('HOOK', 'SCRIPT'),
+    script: extract('SCRIPT', 'CAPTION'),
+    caption: extract('CAPTION', 'HASHTAG'),
+    hashtag: extract('HASHTAG', '~~~'),
+  };
+}
+
+// ===== TEMPLATE FALLBACK =====
+function templateGenerate(format, tone, topic, durasi) {
+  const topics = topic || pickRandom([
+    'Claude AI', 'ChatGPT vs Claude', 'deploy app gratis', 'PWA tanpa coding',
+    'Railway deploy', 'Firebase gratis', 'AI tools 2025', 'prompt engineering',
+    'GitHub Pages', 'tools AI produktivitas', 'AI vs programmer',
+    'bikin app sendiri pakai AI', 'Gemini API gratis'
+  ]);
+
+  const hooks = {
+    'eksperimen': [
+      `Saya coba ${topics} selama 7 hari — hasilnya di luar ekspektasi`,
+      `Saya tantang ${topics} dengan hal yang seharusnya mustahil`,
+      `Experiment gila: Saya minta AI kerjain semuanya dalam 1 jam`,
+    ],
+    'stress-test': [
+      `${topics} vs pertanyaan paling susah yang bisa saya pikirkan`,
+      `Saya coba hancurkan ${topics} — ini yang terjadi`,
+      `Batas kemampuan ${topics} yang belum ada yang ceritain`,
+    ],
+    'build-public': [
+      `Hari 1 bikin app sendiri pakai AI — tanpa background coding`,
+      `Saya deploy aplikasi gratis ke internet dalam 10 menit`,
+      `Proses jujur: bikin ${topics} dari nol, gagal, dan berhasil`,
+    ],
+    'kontra': [
+      `AI tidak bisa gantikan programmer — atau bisa?`,
+      `Semua orang salah paham soal ${topics}`,
+      `Saya tidak setuju sama pendapat ini soal ${topics}`,
+    ],
+    'perbandingan': [
+      `${topics} vs cara lama — bedanya bikin kaget`,
+      `Saya bandingkan semua tools AI gratis — mana yang terbaik?`,
+      `Hasil sama, tapi cara ini 10x lebih cepat`,
+    ],
+    'tutorial': [
+      `Cara paling simpel pakai ${topics} yang jarang ada yang tau`,
+      `3 menit belajar ${topics} — langsung bisa dipraktekin`,
+      `Step by step: ${topics} untuk orang yang bukan developer`,
+    ],
+  };
+
+  const hook = pickRandom(hooks[format] || hooks['tutorial']);
+
+  const scripts = {
+    'santai': `${hook}\n\nOke jadi gini, ${topics} itu sebenernya lebih simpel dari yang kamu bayangin.\n\nSaya juga dulu bingung, tapi setelah coba sendiri ternyata...\n\n[isi konten sesuai topik]\n\nNah gimana? Masih bingung? Komen di bawah ya, saya bales satu-satu.`,
+    'dramatis': `${hook}\n\nJangan scroll dulu. Ini beneran penting.\n\nSaya udah habiskan [waktu] buat cari tau ini, dan hasilnya...\n\n[isi konten]\n\nKalau kamu tau ini dari awal, pasti beda ceritanya. Follow buat update selanjutnya.`,
+    'humor': `${hook}\n\nGa nyangka kan? Saya juga ga nyangka 😂\n\nJadi ceritanya...\n\n[isi konten dengan gaya ringan]\n\nAnyway, kalau kamu juga pernah ngalamin ini, comment "relate" di bawah 👇`,
+    'edukatif': `${hook}\n\nMari saya jelasin dari dasar.\n\n${topics} itu adalah...\n\n[penjelasan poin per poin]\n\nSatu hal yang paling penting: [key takeaway]\n\nFollow untuk konten edukatif AI & Tech lainnya.`,
+  };
+
+  const script = scripts[tone] || scripts['santai'];
+
+  const captions = [
+    `${topics} lebih powerful dari yang kamu kira 🔥 Sudah coba belum?`,
+    `Ini yang saya pelajari dari ${topics} — wajib tau! 💡`,
+    `Jujur soal ${topics}: tidak semua orang mau bilang ini 👀`,
+    `${topics} dalam waktu singkat — efisien banget! ⚡`,
+  ];
+
+  const hashtags = [
+    '#fyp #foryoupage #teknologi #aitools #claude #artificialintelligence #belajarteknologi #programmerindo #techindo #developer #nocode #aiindonesia',
+    '#fyp #foryou #ai #teknologiindonesia #aicreator #belajarcoding #chatgpt #gemini #developer #indotech #digitalskill #pemula',
+  ];
+
+  return `HOOK: ${hook}\n\nSCRIPT: ${script}\n\nCAPTION: ${pickRandom(captions)}\n\nHASHTAG: ${pickRandom(hashtags)}`;
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// ===== HOOK TESTER =====
+async function testHook() {
+  const hook = document.getElementById('hookTestInput').value.trim();
+  if (!hook) { showToast('Masukkan hook dulu ya', 'error'); return; }
+
+  const btn = document.querySelector('[onclick="testHook()"]');
+  btn.disabled = true;
+  btn.textContent = 'Menganalisis...';
+
+  const prompt = `Kamu adalah pakar TikTok algorithm dan content strategy Indonesia.
+
+Analisis hook TikTok ini:
+"${hook}"
+
+Berikan penilaian dalam format PERSIS ini:
+
+SKOR: [X/10]
+
+KEKUATAN: [2-3 hal yang sudah bagus dari hook ini]
+
+KELEMAHAN: [2-3 hal yang perlu diperbaiki]
+
+SARAN PERBAIKAN: [1-2 versi alternatif hook yang lebih kuat]
+
+VERDICT: [Satu kalimat kesimpulan apakah hook ini layak dipakai atau perlu direvisi dulu]`;
+
+  const fallback = () => templateHookTest(hook);
+
+  try {
+    const result = await callAI(prompt, fallback);
+    document.getElementById('hookTestResult').textContent = result;
+    document.getElementById('hookTestOutput').style.display = 'block';
+    document.getElementById('hookTestOutput').scrollIntoView({ behavior: 'smooth' });
+  } catch {
+    showToast('Gagal analisis, coba lagi', 'error');
+  }
+
+  btn.disabled = false;
+  btn.textContent = '🔍 Analisis Hook';
+}
+
+function templateHookTest(hook) {
+  const wordCount = hook.split(' ').length;
+  const hasNumber = /\d/.test(hook);
+  const hasQuestion = hook.includes('?');
+  const startsStrong = /^(Saya|Ini|Cara|Kenapa|Gimana|Jangan|Stop|Wait|Faktanya|Ternyata)/i.test(hook);
+
+  let score = 5;
+  let kekuatan = [];
+  let kelemahan = [];
+
+  if (wordCount <= 12) { score += 1; kekuatan.push('Panjang hook sudah ideal (ringkas dan padat)'); }
+  else { kelemahan.push('Hook terlalu panjang, idealnya maksimal 12 kata'); }
+
+  if (hasNumber) { score += 1; kekuatan.push('Ada angka spesifik yang meningkatkan kredibilitas'); }
+  if (hasQuestion) { score += 1; kekuatan.push('Format pertanyaan memancing rasa penasaran'); }
+  if (startsStrong) { score += 1; kekuatan.push('Kata pembuka kuat, tidak basa-basi'); }
+  else { kelemahan.push('Coba mulai dengan kata yang lebih kuat: "Ternyata", "Jangan", "Ini", dll'); }
+
+  if (kekuatan.length === 0) kekuatan.push('Hook sudah mencoba menyampaikan topik dengan jelas');
+  if (kelemahan.length === 0) kelemahan.push('Bisa tambah unsur kejutan atau angka spesifik');
+
+  score = Math.min(10, Math.max(1, score));
+
+  return `SKOR: ${score}/10\n\nKEKUATAN:\n${kekuatan.map(k => '• ' + k).join('\n')}\n\nKELEMAHAN:\n${kelemahan.map(k => '• ' + k).join('\n')}\n\nSARAN PERBAIKAN:\n• "${hook} — hasilnya mengejutkan"\n• "Saya coba ${hook.toLowerCase()} dan ini yang terjadi"\n\nVERDICT: ${score >= 7 ? 'Hook ini sudah cukup kuat, bisa langsung dipakai.' : score >= 5 ? 'Hook ini lumayan, tapi perlu sedikit revisi sebelum dipakai.' : 'Hook ini perlu direvisi dulu sebelum dipakai agar tidak tenggelam di FYP.'}`;
+}
+
+// ===== ENGAGEMENT BAIT =====
+async function generateEngagement() {
+  const btn = document.querySelector('[onclick="generateEngagement()"]');
+  btn.disabled = true;
+  btn.textContent = 'Generating...';
+
+  const niche = state.settings.nicheSelect || 'ai-tech';
+  const nicheLabel = niche === 'crypto' ? 'Crypto' : 'AI & Teknologi';
+
+  const prompt = `Buat 5 kalimat CTA (Call to Action) untuk TikTok niche ${nicheLabel} yang memancing komentar dan engagement tinggi. 
+
+Kriteria:
+- Bahasa Indonesia natural dan relatable
+- Ada pilihan binary (A atau B), pertanyaan, atau provocative statement
+- Tidak terlalu panjang, max 2 kalimat
+- Setiap CTA harus berbeda style
+
+Format: nomor. [CTA]`;
+
+  const fallback = () => {
+    const ctas = [
+      '1. Kamu tim Claude atau ChatGPT? Komen di bawah, saya penasaran 👇\n2. Yang setuju ketik "IYA", yang ga setuju ketik alasannya 😅\n3. Udah pernah coba belum? Ceritain pengalaman kamu di komentar!\n4. Ini bermanfaat ga buat kamu? Kalau iya, share ke temen yang butuh info ini 🙏\n5. Yang mau saya bahas selanjutnya: A) Tips AI gratis B) Tutorial deploy app — pilih satu!',
+    ];
+    return ctas[0];
+  };
+
+  try {
+    const result = await callAI(prompt, fallback);
+    document.getElementById('engagementResult').textContent = result;
+    document.getElementById('engagementOutput').style.display = 'block';
+  } catch {
+    document.getElementById('engagementResult').textContent = fallback();
+    document.getElementById('engagementOutput').style.display = 'block';
+  }
+
+  btn.disabled = false;
+  btn.textContent = '⚡ Generate CTA';
+}
+
+// ===== IDEA GENERATOR =====
+async function generateIdeas() {
+  const btn = document.querySelector('[onclick="generateIdeas()"]');
+  btn.disabled = true;
+  btn.textContent = 'Berpikir...';
+
+  const niche = state.settings.nicheSelect || 'ai-tech';
+  const nicheLabel = niche === 'crypto' ? 'Crypto & Blockchain' : niche === 'both' ? 'AI, Teknologi, dan Crypto' : 'AI & Teknologi';
+
+  const prompt = `Kamu adalah creative director konten TikTok Indonesia.
+
+Berikan 5 ide konten TikTok untuk niche ${nicheLabel} yang:
+- Belum banyak dibuat kreator lain
+- Punya potensi viral tinggi
+- Bisa dibuat tanpa modal dan tanpa tampil muka
+- Relevan dengan kondisi 2025
+
+Format setiap ide:
+[Nomor]. [Judul/Hook]
+Format: [format konten]
+Kenapa potensial: [1 kalimat alasan]`;
+
+  const fallback = () => {
+    const ideas = [
+      `1. "Saya minta AI bikin aplikasi bisnis lengkap dalam 1 jam"\nFormat: Screen recording + hasil\nKenapa potensial: Orang penasaran apakah AI benar-bisa menggantikan developer
+
+2. "3 tools AI gratis yang 90% orang Indonesia belum tau"\nFormat: Review singkat screen recording\nKenapa potensial: Konten discovery selalu tinggi engagement
+
+3. "Saya stress test Claude dengan soal ujian nasional — siapa yang menang?"\nFormat: Eksperimen live\nKenapa potensial: Ada unsur kompetisi dan hasil tidak terduga
+
+4. "Alasan kenapa saya stop pakai ChatGPT dan pindah ke ini"\nFormat: Kontra narasi + perbandingan\nKenapa potensial: Clickable, ada konflik, memancing komentar
+
+5. "Deploy aplikasi gratis ke internet dalam 10 menit — step by step"\nFormat: Tutorial screen recording\nKenapa potensial: Sangat actionable, banyak yang cari cara ini`,
+    ];
+    return ideas[0];
+  };
+
+  try {
+    const result = await callAI(prompt, fallback);
+    document.getElementById('ideasResult').textContent = result;
+    document.getElementById('ideasOutput').style.display = 'block';
+  } catch {
+    document.getElementById('ideasResult').textContent = fallback();
+    document.getElementById('ideasOutput').style.display = 'block';
+  }
+
+  btn.disabled = false;
+  btn.textContent = '💡 Berikan 5 Ide';
+}
+
+// ===== TRENDING TOPIC =====
+async function fetchTrending() {
+  const btn = document.getElementById('fetchTrendingBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div> Mencari trending...';
+
+  const prompt = `Kamu adalah analis tren teknologi Indonesia.
+
+Berikan 8 topik yang sedang trending atau sangat relevan di niche AI & Teknologi Indonesia pada 2025.
+
+Format PERSIS ini untuk setiap topik:
+TOPIK: [nama topik singkat]
+DESKRIPSI: [1 kalimat kenapa ini trending dan menarik untuk konten]
+ANGLE: [1 ide angle konten yang bisa dibuat]
+
+---`;
+
+  const fallback = () => {
+    return [
+      { title: 'Claude 3.5 vs GPT-4o', desc: 'Persaingan model AI terbaru yang ramai diperbincangkan', angle: 'Perbandingan langsung untuk tugas spesifik' },
+      { title: 'Vibe Coding', desc: 'Tren coding dengan AI tanpa nulis kode manual yang viral di X/Twitter', angle: 'Eksperimen: bikin app dengan vibe coding dari nol' },
+      { title: 'AI Agent Autonomous', desc: 'AI yang bisa mengerjakan tugas sendiri tanpa perintah terus-menerus', angle: 'Demo AI agent mengerjakan tugas nyata' },
+      { title: 'Deploy Gratis 2025', desc: 'Platform hosting gratis terbaik untuk developer dan kreator', angle: 'Perbandingan Railway vs Vercel vs Netlify vs GitHub Pages' },
+      { title: 'Prompt Engineering Tips', desc: 'Cara meminta ke AI agar hasilnya jauh lebih baik', angle: 'Before vs After prompt — perbedaannya mengejutkan' },
+      { title: 'PWA vs Native App', desc: 'Debat apakah PWA bisa menggantikan aplikasi native di HP', angle: 'Stress test PWA di HP low-end vs aplikasi native' },
+      { title: 'Gemini API Gratis', desc: 'Google berikan API AI gratis dengan limit tinggi', angle: 'Tutorial cara pakai Gemini API gratis untuk pemula' },
+      { title: 'Firebase Free Tier Tricks', desc: 'Tips maksimalkan Firebase gratis tanpa kena biaya', angle: 'Tutorial optimasi Firebase untuk project personal' },
+    ];
+  };
+
+  try {
+    const raw = await callAI(prompt, () => JSON.stringify(fallback()));
+    let topics = [];
+
+    // Try parse AI output
+    const blocks = raw.split('---').filter(b => b.trim());
+    if (blocks.length > 1) {
+      topics = blocks.map(b => {
+        const title = (b.match(/TOPIK:\s*(.+)/i) || [])[1] || '';
+        const desc = (b.match(/DESKRIPSI:\s*(.+)/i) || [])[1] || '';
+        const angle = (b.match(/ANGLE:\s*(.+)/i) || [])[1] || '';
+        return { title: title.trim(), desc: desc.trim(), angle: angle.trim() };
+      }).filter(t => t.title);
+    }
+
+    if (topics.length === 0) topics = fallback();
+    renderTrending(topics);
+  } catch {
+    renderTrending(fallback());
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '🔥 Cari Trending Sekarang';
+}
+
+function renderTrending(topics) {
+  // Store topics in state for safe access by index
+  state.trendingTopics = topics;
+  const list = document.getElementById('trendingList');
+  list.innerHTML = topics.map((t, i) => `
+    <div class="trending-card" onclick="useTrendingTopic(${i})">
+      <div class="trending-num">#${i+1} TRENDING</div>
+      <div class="trending-title">${escHtml(t.title)}</div>
+      <div class="trending-sub">${escHtml(t.desc)}</div>
+      ${t.angle ? `<div style="margin-top: 8px; font-size: 11px; color: var(--accent); font-weight: 600;">💡 ${escHtml(t.angle)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function useTrendingTopic(index) {
+  const topics = state.trendingTopics || [];
+  const topic = topics[index];
+  if (!topic) return;
+  document.getElementById('topicInput').value = topic.title;
+  navigate('generate');
+  showToast('Topik dipilih! Tap Generate sekarang 🚀', 'success');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ===== VAULT =====
+function loadVault() {
+  const saved = localStorage.getItem('ck_vault');
+  state.vault = saved ? JSON.parse(saved) : [];
+}
+
+function saveVaultLocal() {
+  localStorage.setItem('ck_vault', JSON.stringify(state.vault));
+}
+
+function saveToVault() {
+  if (!state.currentContent) { showToast('Generate konten dulu ya', 'error'); return; }
+
+  const item = {
+    id: Date.now(),
+    date: new Date().toLocaleDateString('id-ID'),
+    hook: state.currentContent.hook,
+    script: state.currentContent.script,
+    caption: state.currentContent.caption,
+    hashtag: state.currentContent.hashtag,
+  };
+
+  state.vault.unshift(item);
+  saveVaultLocal();
+  updateStat('statVault', state.vault.length);
+  showToast('💾 Disimpan ke Vault!', 'success');
+
+  // Try Firebase
+  pushToFirebase(item);
+}
+
+async function pushToFirebase(item) {
+  const url = state.settings.firebaseUrl;
+  if (!url) return;
+  try {
+    await fetch(`${url}/vault.json`, {
+      method: 'POST',
+      body: JSON.stringify(item),
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch { /* silent fail */ }
+}
+
+function renderVault() {
+  const list = document.getElementById('vaultList');
+  if (state.vault.length === 0) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">💾</div>
+      <div class="empty-state-title">Vault masih kosong</div>
+      <div class="empty-state-sub">Generate konten dan tekan "Simpan ke Vault"</div>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = state.vault.map(item => `
+    <div class="vault-item">
+      <div class="vault-item-header">
+        <div class="vault-item-title">${escHtml(item.hook || 'Konten TikTok')}</div>
+        <button class="copy-btn" onclick="deleteVaultItem(${item.id})">🗑️</button>
+      </div>
+      <div class="vault-item-meta">${item.date}</div>
+      <div class="vault-item-preview">${escHtml(item.script || item.caption || '')}</div>
+      <div class="vault-actions">
+        <button class="btn btn-sm btn-secondary" onclick="openVaultDetail(${item.id})">👁️ Lihat</button>
+        <button class="btn btn-sm btn-ghost" onclick="copyVaultItem(${item.id})">📋 Salin Semua</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openVaultDetail(id) {
+  const item = state.vault.find(v => v.id === id);
+  if (!item) return;
+
+  // Store current item id for safe copy access (avoids inline string escaping issues)
+  state.vaultDetailId = id;
+
+  document.getElementById('vaultModalTitle').textContent = item.hook || 'Detail Konten';
+  document.getElementById('vaultModalContent').innerHTML = `
+    <div class="output-box">
+      <div class="output-label">🎯 HOOK <button class="copy-btn" onclick="copyVaultField('hook', this)">Salin</button></div>
+      <div class="output-text" id="vd-hook">${escHtml(item.hook)}</div>
+    </div>
+    <div class="output-box">
+      <div class="output-label">📝 SCRIPT <button class="copy-btn" onclick="copyVaultField('script', this)">Salin</button></div>
+      <div class="output-text" id="vd-script">${escHtml(item.script)}</div>
+    </div>
+    <div class="output-box">
+      <div class="output-label">💬 CAPTION <button class="copy-btn" onclick="copyVaultField('caption', this)">Salin</button></div>
+      <div class="output-text" id="vd-caption">${escHtml(item.caption)}</div>
+    </div>
+    <div class="output-box">
+      <div class="output-label">#️⃣ HASHTAG <button class="copy-btn" onclick="copyVaultField('hashtag', this)">Salin</button></div>
+      <div class="output-text" id="vd-hashtag">${escHtml(item.hashtag)}</div>
+    </div>
+  `;
+  openModal('vaultModal');
+}
+
+function copyVaultField(field, btn) {
+  const item = state.vault.find(v => v.id === state.vaultDetailId);
+  if (!item) return;
+  copyRaw(item[field] || '', btn);
+}
+
+function copyVaultItem(id) {
+  const item = state.vault.find(v => v.id === id);
+  if (!item) return;
+  const text = `HOOK:\n${item.hook}\n\nSCRIPT:\n${item.script}\n\nCAPTION:\n${item.caption}\n\nHASHTAG:\n${item.hashtag}`;
+  copyRaw(text, null);
+  showToast('📋 Semua disalin!', 'success');
+}
+
+function deleteVaultItem(id) {
+  state.vault = state.vault.filter(v => v.id !== id);
+  saveVaultLocal();
+  renderVault();
+  updateStat('statVault', state.vault.length);
+  showToast('Dihapus dari vault', 'success');
+}
+
+function clearVault() {
+  if (!confirm('Hapus semua vault?')) return;
+  state.vault = [];
+  saveVaultLocal();
+  renderVault();
+  updateStat('statVault', 0);
+  showToast('Vault dikosongkan', 'success');
+}
+
+// ===== PROGRESS =====
+function loadProgress() {
+  const saved = localStorage.getItem('ck_progress');
+  state.progress = saved ? JSON.parse(saved) : {
+    postedDays: [],
+    totalGenerated: 0,
+    totalPosted: 0,
+    weeklyTarget: 7,
+  };
+
+  const wt = document.getElementById('weeklyTarget');
+  if (wt) wt.value = state.progress.weeklyTarget || 7;
+}
+
+function saveProgress() {
+  localStorage.setItem('ck_progress', JSON.stringify(state.progress));
+}
+
+function incrementStat(key) {
+  state.progress[key] = (state.progress[key] || 0) + 1;
+  saveProgress();
+}
+
+function markPostedToday() {
+  const today = new Date().toDateString();
+  if (!state.progress.postedDays) state.progress.postedDays = [];
+
+  if (!state.progress.postedDays.includes(today)) {
+    state.progress.postedDays.push(today);
+    state.progress.totalPosted = (state.progress.totalPosted || 0) + 1;
+    saveProgress();
+    showToast('✅ Posting hari ini tercatat!', 'success');
+  } else {
+    showToast('Sudah tercatat posting hari ini 👍', 'success');
+  }
+
+  const badge = document.getElementById('todayBadge');
+  if (badge) { badge.textContent = 'Sudah post ✅'; badge.className = 'badge badge-success'; }
+
+  renderHome();
+  renderStreakBar('streakBar', 7);
+  renderStreakBar('progressStreakBar', 30);
+  updateProgressRing();
+}
+
+function saveTarget() {
+  state.progress.weeklyTarget = parseInt(document.getElementById('weeklyTarget').value);
+  saveProgress();
+  updateProgressRing();
+}
+
+function getStreakCount() {
+  if (!state.progress.postedDays || state.progress.postedDays.length === 0) return 0;
+  let streak = 0;
+  const today = new Date();
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    if (state.progress.postedDays.includes(d.toDateString())) streak++;
+    else if (i > 0) break;
+  }
+  return streak;
+}
+
+function getWeeklyCount() {
+  const days = [];
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    days.push(d.toDateString());
+  }
+  return (state.progress.postedDays || []).filter(d => days.includes(d)).length;
+}
+
+function renderStreakBar(containerId, days) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const today = new Date();
+  const dayNames = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  let html = '';
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const posted = (state.progress.postedDays || []).includes(d.toDateString());
+    const isToday = i === 0;
+    const dayName = dayNames[d.getDay()];
+    html += `<div class="streak-day ${posted ? 'posted' : ''} ${isToday ? 'today' : ''}">
+      <span class="streak-day-label">${dayName}</span>
+      <div class="streak-day-dot"></div>
+    </div>`;
+  }
+  container.innerHTML = html;
+}
+
+function updateProgressRing() {
+  const weekly = getWeeklyCount();
+  const streak = getStreakCount();
+  const total = state.progress.totalPosted || 0;
+  const generated = state.progress.totalGenerated || 0;
+
+  const circle = document.getElementById('progressCircle');
+  const weeklyCount = document.getElementById('weeklyCount');
+  const streakBadge = document.getElementById('streakBadge');
+  const totalGenEl = document.getElementById('totalGenerated');
+  const totalPostEl = document.getElementById('totalPosted');
+
+  if (circle) {
+    const pct = Math.min(weekly / 7, 1);
+    circle.style.strokeDashoffset = 314 * (1 - pct);
+  }
+  if (weeklyCount) weeklyCount.textContent = weekly;
+  if (streakBadge) streakBadge.textContent = `${streak} hari 🔥`;
+  if (totalGenEl) totalGenEl.textContent = generated;
+  if (totalPostEl) totalPostEl.textContent = total;
+}
+
+function updateStat(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+function renderHome() {
+  updateStat('statTotal', state.progress.totalGenerated || 0);
+  updateStat('statStreak', getStreakCount());
+  updateStat('statVault', state.vault.length);
+
+  const today = new Date().toDateString();
+  const posted = (state.progress.postedDays || []).includes(today);
+  const badge = document.getElementById('todayBadge');
+  const markBtn = document.getElementById('markPostedBtn');
+  if (badge) {
+    badge.textContent = posted ? 'Sudah post ✅' : 'Belum post';
+    badge.className = posted ? 'badge badge-success' : 'badge badge-pink';
+  }
+  if (markBtn) markBtn.style.display = posted ? 'none' : 'block';
+}
+
+// ===== PHOTO EDITOR =====
+let editorCtx, editorOriginalImage, currentFilter = 'none', currentGradient = 'none';
+
+function initEditor() {
+  const canvas = document.getElementById('editorCanvas');
+  editorCtx = canvas.getContext('2d');
+  canvas.width = 1080;
+  canvas.height = 1920;
+
+  document.getElementById('canvasWrap').addEventListener('click', () => {
+    if (!editorOriginalImage) document.getElementById('photoInput').click();
+  });
+}
+
+function loadPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      editorOriginalImage = img;
+      document.getElementById('canvasPlaceholder').style.display = 'none';
+      document.getElementById('editorControls').style.display = 'block';
+      document.getElementById('clearEditorBtn').style.display = 'block';
+      drawEditor();
+      showToast('Foto berhasil dimuat 📸', 'success');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function scheduleRedraw() {
+  clearTimeout(state.redrawTimeout);
+  state.redrawTimeout = setTimeout(drawEditor, 100);
+}
+
+function drawEditor() {
+  const canvas = document.getElementById('editorCanvas');
+  const ctx = editorCtx;
+  const W = 1080, H = 1920;
+  canvas.width = W; canvas.height = H;
+
+  if (!editorOriginalImage) return;
+
+  // Draw image cover 9:16
+  const imgRatio = editorOriginalImage.width / editorOriginalImage.height;
+  const canvasRatio = W / H;
+  let sx, sy, sw, sh;
+  if (imgRatio > canvasRatio) {
+    sh = editorOriginalImage.height;
+    sw = sh * canvasRatio;
+    sx = (editorOriginalImage.width - sw) / 2;
+    sy = 0;
+  } else {
+    sw = editorOriginalImage.width;
+    sh = sw / canvasRatio;
+    sx = 0;
+    sy = (editorOriginalImage.height - sh) / 2;
+  }
+  ctx.drawImage(editorOriginalImage, sx, sy, sw, sh, 0, 0, W, H);
+
+  // Apply filter
+  applyCanvasFilter(ctx, W, H, currentFilter);
+
+  // Apply gradient overlay
+  applyGradientOverlay(ctx, W, H, currentGradient);
+
+  // Draw overlay text
+  const overlayText = document.getElementById('overlayText').value.trim();
+  if (overlayText) {
+    const position = document.getElementById('textPosition').value;
+    const sizeKey = document.getElementById('textSize').value;
+    const fontSize = sizeKey === 'small' ? 52 : sizeKey === 'large' ? 84 : 66;
+    ctx.font = `bold ${fontSize}px 'Arial', sans-serif`;
+    ctx.textAlign = 'center';
+
+    // Text shadow for readability
+    ctx.shadowColor = 'rgba(0,0,0,0.8)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+
+    // Wrap text
+    const maxWidth = W - 120;
+    const lines = wrapText(ctx, overlayText, maxWidth);
+    const lineHeight = fontSize * 1.3;
+    const totalH = lines.length * lineHeight;
+
+    let y;
+    if (position === 'top') y = 160;
+    else if (position === 'middle') y = (H - totalH) / 2;
+    else y = H - 200 - totalH;
+
+    ctx.fillStyle = '#ffffff';
+    lines.forEach((line, i) => {
+      ctx.fillText(line, W / 2, y + i * lineHeight);
+    });
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+  }
+
+  // Watermark
+  const wm = document.getElementById('watermarkText').value.trim() || state.settings.tiktokUsername;
+  if (wm) {
+    ctx.font = 'bold 36px Arial';
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 10;
+    ctx.fillText(wm.startsWith('@') ? wm : '@' + wm, W - 40, H - 60);
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+  }
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(' ');
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const test = current ? current + ' ' + word : word;
+    if (ctx.measureText(test).width <= maxWidth) {
+      current = test;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function applyCanvasFilter(ctx, W, H, filter) {
+  if (filter === 'none') return;
+  const imageData = ctx.getImageData(0, 0, W, H);
+  const d = imageData.data;
+
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i], g = d[i+1], b = d[i+2];
+
+    if (filter === 'bright') { r = Math.min(255, r * 1.2); g = Math.min(255, g * 1.2); b = Math.min(255, b * 1.2); }
+    else if (filter === 'contrast') { r = clampColor((r - 128) * 1.4 + 128); g = clampColor((g - 128) * 1.4 + 128); b = clampColor((b - 128) * 1.4 + 128); }
+    else if (filter === 'warm') { r = Math.min(255, r * 1.1); b = Math.max(0, b * 0.85); }
+    else if (filter === 'cool') { b = Math.min(255, b * 1.15); r = Math.max(0, r * 0.88); }
+    else if (filter === 'bw') { const gray = 0.299*r + 0.587*g + 0.114*b; r = g = b = gray; }
+    else if (filter === 'dark') { r *= 0.7; g *= 0.7; b *= 0.7; }
+
+    d[i] = r; d[i+1] = g; d[i+2] = b;
+  }
+  ctx.putImageData(imageData, 0, 0);
+
+  if (filter === 'vignette') {
+    const gradient = ctx.createRadialGradient(W/2, H/2, H*0.3, W/2, H/2, H*0.8);
+    gradient.addColorStop(0, 'rgba(0,0,0,0)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0.65)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function clampColor(v) { return Math.max(0, Math.min(255, v)); }
+
+function applyGradientOverlay(ctx, W, H, gradient) {
+  if (gradient === 'none') return;
+  let grad;
+  if (gradient === 'dark-bottom') {
+    grad = ctx.createLinearGradient(0, H*0.5, 0, H);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.75)');
+  } else if (gradient === 'dark-top') {
+    grad = ctx.createLinearGradient(0, 0, 0, H*0.5);
+    grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+  } else if (gradient === 'purple') {
+    grad = ctx.createLinearGradient(0, H*0.6, 0, H);
+    grad.addColorStop(0, 'rgba(100,80,255,0)');
+    grad.addColorStop(1, 'rgba(100,80,255,0.6)');
+  } else if (gradient === 'pink') {
+    grad = ctx.createLinearGradient(0, H*0.6, 0, H);
+    grad.addColorStop(0, 'rgba(255,80,140,0)');
+    grad.addColorStop(1, 'rgba(255,80,140,0.6)');
+  }
+  if (grad) { ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H); }
+}
+
+function applyFilter(name, el) {
+  currentFilter = name;
+  document.querySelectorAll('[data-filter]').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  drawEditor();
+}
+
+function setGradient(name, el) {
+  currentGradient = name;
+  document.querySelectorAll('[data-grad]').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  drawEditor();
+}
+
+function clearEditor() {
+  editorOriginalImage = null;
+  currentFilter = 'none';
+  currentGradient = 'none';
+  document.getElementById('canvasPlaceholder').style.display = 'flex';
+  document.getElementById('editorControls').style.display = 'none';
+  document.getElementById('clearEditorBtn').style.display = 'none';
+  document.getElementById('overlayText').value = '';
+  const ctx = document.getElementById('editorCanvas').getContext('2d');
+  ctx.clearRect(0, 0, 1080, 1920);
+  document.getElementById('photoInput').value = '';
+}
+
+function exportPhoto() {
+  if (!editorOriginalImage) { showToast('Upload foto dulu ya', 'error'); return; }
+  drawEditor();
+  const canvas = document.getElementById('editorCanvas');
+  const link = document.createElement('a');
+  link.download = `creatorkit_${Date.now()}.jpg`;
+  link.href = canvas.toDataURL('image/jpeg', 0.92);
+  link.click();
+  showToast('📥 Foto berhasil didownload!', 'success');
+}
+
+// ===== VIDEO GENERATOR =====
+let videoCtx, videoAnimFrame, videoLines = [], videoLineIndex = 0, videoPaused = false;
+
+function initVideo() {
+  const canvas = document.getElementById('videoCanvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  videoCtx = canvas.getContext('2d');
+  drawVideoPlaceholder();
+}
+
+function drawVideoPlaceholder() {
+  const ctx = videoCtx;
+  const W = 1080, H = 1920;
+  ctx.fillStyle = '#0a0a0f';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(124,111,255,0.3)';
+  ctx.font = 'bold 60px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Preview Video', W/2, H/2 - 40);
+  ctx.font = '40px Arial';
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillText('Isi teks dan tap Preview', W/2, H/2 + 40);
+}
+
+function getVideoBg(key) {
+  const bgs = {
+    'dark-purple': { type: 'gradient', colors: ['#0a0a1f', '#1a0a2e', '#0d0d1f'] },
+    'dark-blue': { type: 'gradient', colors: ['#050a1a', '#0a1428', '#080c1e'] },
+    'black': { type: 'solid', color: '#000000' },
+    'gradient-pink': { type: 'gradient', colors: ['#1a0a12', '#2a0820', '#150612'] },
+    'gradient-cyan': { type: 'gradient', colors: ['#020f14', '#041c24', '#031018'] },
+  };
+  return bgs[key] || bgs['dark-purple'];
+}
+
+function previewVideo() {
+  const text = document.getElementById('videoText').value.trim();
+  if (!text) { showToast('Isi teks konten dulu ya', 'error'); return; }
+
+  cancelAnimationFrame(videoAnimFrame);
+  const bgKey = document.getElementById('videoBg').value;
+  const speedKey = document.getElementById('videoSpeed').value;
+  const speedMap = { slow: 80, normal: 50, fast: 25 };
+  const frameDelay = speedMap[speedKey] || 50;
+
+  // Split text into lines
+  videoLines = text.split(/\n/).filter(l => l.trim());
+  videoLineIndex = 0;
+  videoPaused = false;
+
+  animateVideo(bgKey, frameDelay);
+}
+
+function animateVideo(bgKey, frameDelay) {
+  const canvas = document.getElementById('videoCanvas');
+  const ctx = videoCtx;
+  const W = 1080, H = 1920;
+  const bg = getVideoBg(bgKey);
+  const wm = document.getElementById('videoWatermark').value.trim() || state.settings.tiktokUsername;
+
+  let charIndex = 0;
+  let lineIdx = 0;
+  let lastTime = 0;
+
+  function draw(timestamp) {
+    if (timestamp - lastTime < frameDelay) {
+      videoAnimFrame = requestAnimationFrame(draw);
+      return;
+    }
+    lastTime = timestamp;
+
+    // Background
+    if (bg.type === 'solid') {
+      ctx.fillStyle = bg.color;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      bg.colors.forEach((c, i) => grad.addColorStop(i / (bg.colors.length - 1), c));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Noise particles
+    for (let i = 0; i < 30; i++) {
+      const x = Math.random() * W;
+      const y = Math.random() * H;
+      ctx.fillStyle = `rgba(124,111,255,${Math.random() * 0.03})`;
+      ctx.fillRect(x, y, 2, 2);
+    }
+
+    // Accent lines
+    ctx.strokeStyle = 'rgba(124,111,255,0.15)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(80, 0); ctx.lineTo(80, H);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(W-80, 0); ctx.lineTo(W-80, H);
+    ctx.stroke();
+
+    // Lines of text
+    const maxChars = (lineIdx * 1000) + charIndex;
+    let totalCharsShown = 0;
+    const lineH = 100;
+    const startY = H / 2 - (videoLines.length * lineH) / 2;
+
+    for (let li = 0; li < videoLines.length; li++) {
+      const line = videoLines[li];
+      const y = startY + li * lineH;
+      const shown = Math.max(0, Math.min(line.length, maxChars - totalCharsShown));
+      totalCharsShown += line.length;
+
+      if (shown <= 0) break;
+
+      const visibleText = line.substring(0, shown);
+      const alpha = li < lineIdx ? 1 : shown / line.length;
+
+      ctx.font = `bold 62px Arial`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.shadowColor = 'rgba(124,111,255,0.6)';
+      ctx.shadowBlur = 30;
+      ctx.fillText(visibleText, W / 2, y);
+      ctx.shadowBlur = 0;
+    }
+
+    // Watermark
+    if (wm) {
+      ctx.font = 'bold 38px Arial';
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.textAlign = 'right';
+      ctx.fillText(wm.startsWith('@') ? wm : '@' + wm, W - 80, H - 80);
+    }
+
+    // Progress bar
+    const totalChars = videoLines.join('').length;
+    const shownChars = Math.min(maxChars, totalChars);
+    const prog = shownChars / totalChars;
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.fillRect(80, H - 30, W - 160, 6);
+    ctx.fillStyle = 'rgba(124,111,255,0.8)';
+    ctx.fillRect(80, H - 30, (W - 160) * prog, 6);
+
+    // Advance chars
+    if (lineIdx < videoLines.length) {
+      charIndex++;
+      if (charIndex >= videoLines[lineIdx].length) {
+        charIndex = 0;
+        lineIdx++;
+      }
+    }
+
+    if (lineIdx >= videoLines.length) {
+      // Hold 2 seconds then loop
+      setTimeout(() => {
+        lineIdx = 0; charIndex = 0;
+        videoAnimFrame = requestAnimationFrame(draw);
+      }, 2000);
+      return;
+    }
+
+    videoAnimFrame = requestAnimationFrame(draw);
+  }
+
+  videoAnimFrame = requestAnimationFrame(draw);
+}
+
+function startRecording() {
+  const text = document.getElementById('videoText').value.trim();
+  if (!text) { showToast('Isi teks konten dulu', 'error'); return; }
+
+  previewVideo();
+  const canvas = document.getElementById('videoCanvas');
+
+  if (!canvas.captureStream) {
+    showToast('Browser tidak support recording. Gunakan Chrome/Edge', 'error');
+    return;
+  }
+
+  const stream = canvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+  const chunks = [];
+
+  recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `creatorkit_video_${Date.now()}.webm`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('🎥 Video berhasil didownload!', 'success');
+    document.getElementById('recordBtn').textContent = '⏺️ Record & Download';
+    document.getElementById('recordBtn').disabled = false;
+  };
+
+  const duration = videoLines.join('').length * 80 + 3000;
+  recorder.start();
+  const btn = document.getElementById('recordBtn');
+  btn.textContent = `⏺️ Recording...`;
+  btn.disabled = true;
+
+  setTimeout(() => recorder.stop(), Math.min(duration, 60000));
+  showToast('⏺️ Recording dimulai...', 'success');
+}
+
+// ===== TELEPROMPTER =====
+function openTeleprompter() {
+  if (!state.currentContent) { showToast('Generate konten dulu ya', 'error'); return; }
+  const script = state.currentContent.script || '';
+  const sentences = script.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 3);
+  state.teleprompterWords = sentences.length > 0 ? sentences : script.split('\n').filter(l => l.trim());
+  state.teleprompterIndex = 0;
+  state.teleprompterPlaying = false;
+  clearInterval(state.teleprompterInterval);
+
+  updateTeleprompterDisplay();
+  openModal('teleprompterModal');
+}
+
+function updateTeleprompterDisplay() {
+  const words = state.teleprompterWords;
+  if (words.length === 0) return;
+  const idx = state.teleprompterIndex;
+  const el = document.getElementById('teleprompterText');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = words[idx] || '';
+    el.style.opacity = '1';
+  }, 150);
+}
+
+function toggleTeleprompter() {
+  state.teleprompterPlaying = !state.teleprompterPlaying;
+  const btn = document.getElementById('teleprompterPlayBtn');
+
+  if (state.teleprompterPlaying) {
+    btn.textContent = '⏸️ Pause';
+    const speed = parseInt(document.getElementById('teleprompterSpeed').value) * 1000;
+    state.teleprompterInterval = setInterval(() => {
+      state.teleprompterIndex = (state.teleprompterIndex + 1) % state.teleprompterWords.length;
+      updateTeleprompterDisplay();
+    }, speed);
+  } else {
+    btn.textContent = '▶️ Play';
+    clearInterval(state.teleprompterInterval);
+  }
+}
+
+function teleprompterPrev() {
+  clearInterval(state.teleprompterInterval);
+  state.teleprompterPlaying = false;
+  document.getElementById('teleprompterPlayBtn').textContent = '▶️ Play';
+  state.teleprompterIndex = Math.max(0, state.teleprompterIndex - 1);
+  updateTeleprompterDisplay();
+}
+
+function teleprompterNext() {
+  clearInterval(state.teleprompterInterval);
+  state.teleprompterPlaying = false;
+  document.getElementById('teleprompterPlayBtn').textContent = '▶️ Play';
+  state.teleprompterIndex = Math.min(state.teleprompterWords.length - 1, state.teleprompterIndex + 1);
+  updateTeleprompterDisplay();
+}
+
+// ===== REMINDER =====
+function initReminder() {
+  const saved = localStorage.getItem('ck_reminder');
+  if (saved) {
+    const r = JSON.parse(saved);
+    document.getElementById('reminderTime').value = r.time || '19:00';
+    document.getElementById('reminderToggle').checked = r.active || false;
+    document.getElementById('reminderTimeDisplay').textContent = r.time || '19:00';
+  }
+
+  document.getElementById('reminderBtn').addEventListener('click', () => openModal('reminderModal'));
+}
+
+function updateReminderDisplay() {
+  const t = document.getElementById('reminderTime').value;
+  document.getElementById('reminderTimeDisplay').textContent = t;
+}
+
+function saveReminderSettings() {
+  const time = document.getElementById('reminderTime').value;
+  const active = document.getElementById('reminderToggle').checked;
+  localStorage.setItem('ck_reminder', JSON.stringify({ time, active }));
+
+  if (active && 'Notification' in window) {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        scheduleReminderNotification(time);
+        showToast(`🔔 Reminder aktif jam ${time}`, 'success');
+      } else {
+        showToast('Izin notifikasi ditolak browser', 'error');
+      }
+    });
+  } else {
+    showToast('Reminder dinonaktifkan', 'success');
+  }
+}
+
+function scheduleReminderNotification(timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  const now = new Date();
+  const target = new Date();
+  target.setHours(h, m, 0, 0);
+  if (target <= now) target.setDate(target.getDate() + 1);
+  const delay = target - now;
+
+  setTimeout(() => {
+    new Notification('CreatorKit — Waktunya posting! 🎬', {
+      body: 'Jangan lupa posting konten TikTok hari ini ya!',
+      icon: 'icon-192.png',
+    });
+    scheduleReminderNotification(timeStr); // reschedule next day
+  }, delay);
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+  if (id === 'teleprompterModal') {
+    clearInterval(state.teleprompterInterval);
+    state.teleprompterPlaying = false;
+    const btn = document.getElementById('teleprompterPlayBtn');
+    if (btn) btn.textContent = '▶️ Play';
+  }
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+
+// ===== COPY UTILITIES =====
+function copyText(elementId, btn) {
+  const text = document.getElementById(elementId).textContent;
+  copyRaw(text, btn);
+}
+
+function copyRaw(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Disalin';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    }
+    showToast('📋 Disalin ke clipboard!', 'success');
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('📋 Disalin!', 'success');
+  });
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg, type = '') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.className = 'toast', 3000);
+}
+
+</script>
+</body>
+</html>
